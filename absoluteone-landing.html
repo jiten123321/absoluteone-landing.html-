@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AbsoluteOne.ai — The Meta AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold-light: #F5D17A;
+  --gold-core: #E8A820;
+  --gold-deep: #C47F0A;
+  --void: #080810;
+  --void-2: #0F0F1A;
+  --void-3: #16162A;
+  --void-4: #1E1E32;
+  --text-primary: #F0EDE0;
+  --text-secondary: #8888AA;
+  --text-dim: #44445A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--void);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(8,8,16,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(232,168,32,0.08);
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.nav-wordmark { display: flex; flex-direction: column; line-height: 1.1; }
+.nav-absolute {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #F5D17A, #E8A820);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.3px;
+}
+.nav-one { font-size: 9px; font-weight: 300; letter-spacing: 5px; color: var(--text-dim); }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--gold-light); }
+.nav-cta {
+  background: linear-gradient(135deg, rgba(245,209,122,0.12), rgba(196,127,10,0.08)) !important;
+  border: 1px solid rgba(232,168,32,0.25) !important;
+  color: var(--gold-light) !important;
+  padding: 8px 22px !important;
+  border-radius: 100px !important;
+  transition: all .2s !important;
+}
+.nav-cta:hover { background: linear-gradient(135deg, rgba(245,209,122,0.22), rgba(196,127,10,0.15)) !important; border-color: rgba(232,168,32,0.5) !important; }
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 140px 24px 80px;
+  overflow: hidden;
+}
+.glow-orb {
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,168,32,0.07) 0%, transparent 70%);
+  top: -100px; left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(232,168,32,0.08);
+  border: 1px solid rgba(232,168,32,0.2);
+  border-radius: 100px;
+  padding: 6px 18px;
+  font-size: 12px;
+  color: var(--gold-core);
+  margin-bottom: 36px;
+  animation: fadeUp .8s ease both;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold-core);
+  animation: pulse-dot 2s ease infinite;
+}
+@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(44px, 8vw, 92px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -2.5px;
+  margin-bottom: 6px;
+  animation: fadeUp .8s .1s ease both;
+}
+.hero-title .line1 { color: var(--text-primary); display: block; }
+.hero-title .line2 {
+  background: linear-gradient(90deg, #F5D17A 0%, #E8A820 50%, #C47F0A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+}
+.hero-sub {
+  font-size: clamp(16px, 2.2vw, 21px);
+  font-weight: 300;
+  color: var(--text-secondary);
+  max-width: 580px;
+  line-height: 1.7;
+  margin-bottom: 52px;
+  animation: fadeUp .8s .2s ease both;
+}
+.hero-sub strong { color: var(--text-primary); font-weight: 500; }
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp .8s .3s ease both;
+  margin-bottom: 60px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #F5D17A, #C47F0A);
+  color: #080810;
+  border: none;
+  padding: 15px 34px;
+  border-radius: 100px;
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .25s;
+  letter-spacing: -0.2px;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(232,168,32,0.28); }
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--text-dim);
+  padding: 15px 30px;
+  border-radius: 100px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all .25s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-secondary:hover { border-color: var(--gold-core); color: var(--gold-light); }
+.flow-diagram {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(232,168,32,0.1);
+  border-radius: 16px;
+  padding: 12px 20px;
+  animation: fadeUp .8s .4s ease both;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.flow-step { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 18px; }
+.flow-step.meta {
+  background: rgba(232,168,32,0.07);
+  border: 1px solid rgba(232,168,32,0.18);
+  border-radius: 10px;
+}
+.flow-icon { font-size: 20px; }
+.flow-label { font-size: 11px; color: var(--text-secondary); font-weight: 400; white-space: nowrap; }
+.flow-step.meta .flow-label { color: var(--gold-core); }
+.flow-arrow { font-size: 16px; color: var(--text-dim); padding: 0 2px; }
+
+/* SECTIONS */
+.section-wrap { max-width: 1100px; margin: 0 auto; padding: 88px 24px; }
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-core);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(30px, 4.5vw, 50px);
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  line-height: 1.12;
+  margin-bottom: 18px;
+  color: var(--text-primary);
+}
+.section-desc { font-size: 16px; color: var(--text-secondary); line-height: 1.75; max-width: 520px; margin-bottom: 52px; }
+.gold-line { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(232,168,32,0.14), transparent); }
+
+/* HOW IT WORKS */
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: rgba(232,168,32,0.06);
+  border: 1px solid rgba(232,168,32,0.1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+@media(max-width:768px) { .how-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:480px) { .how-grid { grid-template-columns: 1fr; } }
+.how-step { padding: 32px 26px; background: var(--void-2); transition: background .2s; }
+.how-step:hover { background: var(--void-3); }
+.how-step.accent {
+  background: linear-gradient(160deg, rgba(232,168,32,0.09), rgba(196,127,10,0.04));
+  border-left: 1px solid rgba(232,168,32,0.14);
+  border-right: 1px solid rgba(232,168,32,0.14);
+}
+.step-num { font-size: 11px; font-weight: 600; letter-spacing: 3px; color: var(--text-dim); margin-bottom: 20px; font-family: 'Syne', sans-serif; }
+.step-icon-wrap {
+  width: 46px; height: 46px;
+  border-radius: 13px;
+  background: rgba(232,168,32,0.07);
+  border: 1px solid rgba(232,168,32,0.14);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+.how-step.accent .step-icon-wrap { background: rgba(232,168,32,0.14); border-color: rgba(232,168,32,0.35); }
+.step-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; letter-spacing: -0.3px; }
+.how-step.accent .step-title { background: linear-gradient(90deg, #F5D17A, #E8A820); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.step-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+/* MODELS SECTION */
+.models-section { padding: 88px 24px; background: linear-gradient(180deg, var(--void) 0%, var(--void-2) 50%, var(--void) 100%); text-align: center; }
+.models-inner { max-width: 1100px; margin: 0 auto; }
+.models-orbit { position: relative; width: 320px; height: 320px; margin: 56px auto; }
+.orbit-center {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 82px; height: 82px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(245,209,122,0.14), rgba(196,127,10,0.07));
+  border: 1px solid rgba(232,168,32,0.38);
+  display: flex; align-items: center; justify-content: center;
+}
+.orbit-ring {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  border: 1px solid rgba(232,168,32,0.09);
+}
+.orbit-ring-1 { width: 182px; height: 182px; animation: spin 18s linear infinite; }
+.orbit-ring-2 { width: 288px; height: 288px; animation: spin 30s linear infinite reverse; }
+@keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+.orbit-dot {
+  position: absolute;
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: var(--void-3);
+  border: 1px solid rgba(232,168,32,0.14);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  color: var(--text-secondary);
+  letter-spacing: .5px;
+}
+
+/* FEATURES */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: rgba(232,168,32,0.06);
+  border: 1px solid rgba(232,168,32,0.1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+@media(max-width:768px) { .features-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:480px) { .features-grid { grid-template-columns: 1fr; } }
+.feature-card { padding: 34px 28px; background: var(--void-2); transition: background .25s; }
+.feature-card:hover { background: var(--void-3); }
+.feature-icon { font-size: 26px; margin-bottom: 18px; display: block; }
+.feature-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; letter-spacing: -0.3px; }
+.feature-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+.outputs-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 36px; }
+.output-chip {
+  display: flex; align-items: center; gap: 9px;
+  background: var(--void-3);
+  border: 1px solid rgba(232,168,32,0.1);
+  border-radius: 10px;
+  padding: 10px 16px;
+  transition: all .2s;
+  cursor: default;
+}
+.output-chip:hover { border-color: rgba(232,168,32,0.3); background: var(--void-4); }
+.output-ext { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--gold-core); letter-spacing: 1px; }
+.output-name { font-size: 12px; color: var(--text-secondary); }
+
+/* CTA */
+.cta-section { padding: 110px 24px; text-align: center; position: relative; overflow: hidden; }
+.cta-glow {
+  position: absolute; width: 600px; height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,168,32,0.09) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+.cta-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 2; }
+.waitlist-form { display: flex; gap: 10px; max-width: 460px; margin: 0 auto 16px; flex-wrap: wrap; justify-content: center; }
+.waitlist-input {
+  flex: 1; min-width: 230px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(232,168,32,0.2);
+  border-radius: 100px;
+  padding: 15px 26px;
+  font-size: 14px;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color .2s;
+}
+.waitlist-input::placeholder { color: var(--text-dim); }
+.waitlist-input:focus { border-color: rgba(232,168,32,0.5); }
+.waitlist-count { font-size: 13px; color: var(--text-dim); margin-top: 16px; }
+.waitlist-count strong { color: var(--gold-core); }
+
+/* FOOTER */
+footer {
+  padding: 40px 48px;
+  border-top: 1px solid rgba(232,168,32,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-copy { font-size: 12px; color: var(--text-dim); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 12px; color: var(--text-dim); text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: var(--gold-core); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: rgba(232,168,32,0.2); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg width="34" height="34" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="nl" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F5D17A"/><stop offset="50%" stop-color="#E8A820"/><stop offset="100%" stop-color="#C47F0A"/></linearGradient></defs>
+      <rect width="90" height="90" rx="22" fill="#0F0F1A"/>
+      <circle cx="45" cy="45" r="34" fill="none" stroke="url(#nl)" stroke-width="1.2" stroke-dasharray="160 54" stroke-dashoffset="-14"/>
+      <path d="M29 63L45 21L61 63" fill="none" stroke="url(#nl)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="35" y1="50" x2="55" y2="50" stroke="url(#nl)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="45" cy="11" r="3.5" fill="url(#nl)"/>
+    </svg>
+    <div class="nav-wordmark">
+      <span class="nav-absolute">Absolute</span>
+      <span class="nav-one">ONE .AI</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#waitlist" class="nav-cta">Join waitlist</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="glow-orb"></div>
+  <div class="hero-badge"><span class="badge-dot"></span>Introducing the Meta AI</div>
+  <h1 class="hero-title">
+    <span class="line1">One task in.</span>
+    <span class="line2">Best AI selected.</span>
+    <span class="line1">Result ready.</span>
+  </h1>
+  <p class="hero-sub">AbsoluteOne is the <strong>Meta AI</strong> that manages every AI model for you. Describe your task — it picks the right AI, executes it, and delivers a <strong>ready-to-use file</strong>.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">Join the waitlist →</button>
+    <button class="btn-secondary" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">See how it works</button>
+  </div>
+  <div class="flow-diagram">
+    <div class="flow-step"><span class="flow-icon">✍️</span><span class="flow-label">You type a task</span></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step meta"><span class="flow-icon">🧠</span><span class="flow-label">Meta AI selects</span></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><span class="flow-icon">⚡</span><span class="flow-label">Best AI executes</span></div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step"><span class="flow-icon">✅</span><span class="flow-label">File delivered</span></div>
+  </div>
+</div>
+
+<div class="gold-line"></div>
+
+<!-- HOW IT WORKS -->
+<div id="how">
+  <div class="section-wrap">
+    <p class="section-eyebrow reveal">How it works</p>
+    <h2 class="section-title reveal">Four steps.<br/>Zero decisions.</h2>
+    <p class="section-desc reveal">You never need to know which AI is best. AbsoluteOne knows — and it acts.</p>
+    <div class="how-grid reveal">
+      <div class="how-step">
+        <div class="step-num">01</div>
+        <div class="step-icon-wrap">✍️</div>
+        <div class="step-title">Describe your task</div>
+        <div class="step-desc">Type anything in plain language. "Create an Excel report." "Write Python code." "Generate an image." No special prompting needed.</div>
+      </div>
+      <div class="how-step accent">
+        <div class="step-num">02</div>
+        <div class="step-icon-wrap">🧠</div>
+        <div class="step-title">Meta AI selects</div>
+        <div class="step-desc">AbsoluteOne analyses your task and picks the single best AI from our entire network — Claude, GPT-5, Gemini, DALL·E and more.</div>
+      </div>
+      <div class="how-step accent">
+        <div class="step-num">03</div>
+        <div class="step-icon-wrap">⚡</div>
+        <div class="step-title">Executes & verifies</div>
+        <div class="step-desc">The selected AI executes your task. AbsoluteOne then verifies quality — checking, polishing and validating before you see it.</div>
+      </div>
+      <div class="how-step">
+        <div class="step-num">04</div>
+        <div class="step-icon-wrap">📁</div>
+        <div class="step-title">Ready-to-use file</div>
+        <div class="step-desc">Download and use immediately. A real .xlsx, .docx, .py, .png or .pdf — not just text. Polished. Complete. Yours.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="gold-line"></div>
+
+<!-- AI MODELS -->
+<div class="models-section">
+  <div class="models-inner">
+    <p class="section-eyebrow reveal">The network</p>
+    <h2 class="section-title reveal">Every top AI model.<br/>One intelligent layer above them all.</h2>
+    <p style="font-size:16px;color:var(--text-secondary);max-width:500px;margin:0 auto;line-height:1.75;" class="reveal">AbsoluteOne manages Claude, GPT-5, Gemini, DALL·E, DeepSeek, Mistral and more — routing each task to its perfect match.</p>
+    <div class="models-orbit reveal">
+      <div class="orbit-ring orbit-ring-2">
+        <div class="orbit-dot" style="top:-19px;left:50%;transform:translateX(-50%)">GPT</div>
+        <div class="orbit-dot" style="top:50%;right:-19px;transform:translateY(-50%)">GEM</div>
+        <div class="orbit-dot" style="bottom:-19px;left:50%;transform:translateX(-50%)">MIS</div>
+        <div class="orbit-dot" style="top:50%;left:-19px;transform:translateY(-50%)">DL·E</div>
+      </div>
+      <div class="orbit-ring orbit-ring-1">
+        <div class="orbit-dot" style="top:-19px;left:50%;transform:translateX(-50%)">CLD</div>
+        <div class="orbit-dot" style="top:50%;right:-19px;transform:translateY(-50%)">DS</div>
+        <div class="orbit-dot" style="bottom:-19px;left:50%;transform:translateX(-50%)">LMA</div>
+        <div class="orbit-dot" style="top:50%;left:-19px;transform:translateY(-50%)">GRK</div>
+      </div>
+      <div class="orbit-center">
+        <svg width="46" height="46" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="oc" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F5D17A"/><stop offset="100%" stop-color="#C47F0A"/></linearGradient></defs>
+          <path d="M27 65L45 18L63 65" fill="none" stroke="url(#oc)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="33" y1="50" x2="57" y2="50" stroke="url(#oc)" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="45" cy="18" r="6" fill="url(#oc)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="gold-line"></div>
+
+<!-- FEATURES -->
+<div id="features">
+  <div class="section-wrap">
+    <p class="section-eyebrow reveal">What makes us different</p>
+    <h2 class="section-title reveal">Built for results,<br/>not conversations.</h2>
+    <p class="section-desc reveal">Other AI tools give you text. AbsoluteOne gives you files you can actually use.</p>
+    <div class="features-grid reveal">
+      <div class="feature-card">
+        <span class="feature-icon">🎯</span>
+        <div class="feature-title">Intelligent routing</div>
+        <div class="feature-desc">Our Meta AI algorithm analyses your task across 12 dimensions to select the single best model. Not guesswork — precision routing.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">✅</span>
+        <div class="feature-title">Quality verification</div>
+        <div class="feature-desc">Every output is verified before you see it. AbsoluteOne checks accuracy, completeness and polish automatically.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📁</span>
+        <div class="feature-title">Real file delivery</div>
+        <div class="feature-desc">Not plain text. Not a draft. A real file — formatted, structured and ready to open, send, or submit right now.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">⚡</span>
+        <div class="feature-title">Zero prompt writing</div>
+        <div class="feature-desc">Just describe what you want in plain language. AbsoluteOne handles all prompt engineering internally. No learning curve.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔄</span>
+        <div class="feature-title">Always up to date</div>
+        <div class="feature-desc">As new AI models release, AbsoluteOne integrates them automatically. You always have access to the very best AI available.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔒</span>
+        <div class="feature-title">Private by default</div>
+        <div class="feature-desc">Your tasks and files are never stored or used to train models. What you build stays yours, completely private, always.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px;" class="reveal">
+      <p class="section-eyebrow">Output types</p>
+      <h3 style="font-family:'Syne',sans-serif;font-size:24px;font-weight:600;color:var(--text-primary);margin-bottom:6px;letter-spacing:-0.4px;">Every file type. Ready to use.</h3>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:0;">Not text to copy. Real files to download.</p>
+      <div class="outputs-row">
+        <div class="output-chip"><span class="output-ext">.xlsx</span><span class="output-name">Excel spreadsheet</span></div>
+        <div class="output-chip"><span class="output-ext">.docx</span><span class="output-name">Word document</span></div>
+        <div class="output-chip"><span class="output-ext">.py</span><span class="output-name">Python script</span></div>
+        <div class="output-chip"><span class="output-ext">.png</span><span class="output-name">Image file</span></div>
+        <div class="output-chip"><span class="output-ext">.pdf</span><span class="output-name">PDF report</span></div>
+        <div class="output-chip"><span class="output-ext">.pptx</span><span class="output-name">Presentation</span></div>
+        <div class="output-chip"><span class="output-ext">.js</span><span class="output-name">JavaScript</span></div>
+        <div class="output-chip"><span class="output-ext">.html</span><span class="output-name">Web page</span></div>
+        <div class="output-chip"><span class="output-ext">.sql</span><span class="output-name">SQL query</span></div>
+        <div class="output-chip"><span class="output-ext">.csv</span><span class="output-name">Data export</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="gold-line"></div>
+
+<!-- WAITLIST CTA -->
+<div class="cta-section" id="waitlist">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <p class="section-eyebrow reveal">Early access</p>
+    <h2 class="section-title reveal" style="font-size:clamp(34px,5.5vw,60px);">Be first to use<br/>the Meta AI.</h2>
+    <p style="font-size:16px;color:var(--text-secondary);line-height:1.75;margin-bottom:40px;max-width:440px;margin-left:auto;margin-right:auto;" class="reveal">Join the waitlist for early access. We are onboarding the first 500 users now. No credit card required.</p>
+    <div class="waitlist-form reveal">
+      <input class="waitlist-input" type="email" id="emailInput" placeholder="Enter your email address"/>
+      <button class="btn-primary" onclick="handleWaitlist()">Get early access →</button>
+    </div>
+    <p class="waitlist-count reveal" id="waitlistCount"><strong>347</strong> people already on the waitlist</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="nav-logo">
+    <svg width="26" height="26" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="fl" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F5D17A"/><stop offset="100%" stop-color="#C47F0A"/></linearGradient></defs>
+      <rect width="90" height="90" rx="22" fill="#0F0F1A"/>
+      <path d="M27 65L45 18L63 65" fill="none" stroke="url(#fl)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="33" y1="50" x2="57" y2="50" stroke="url(#fl)" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>
+    <div class="nav-wordmark">
+      <span class="nav-absolute" style="font-size:13px;">Absolute</span>
+      <span class="nav-one" style="font-size:8px;">ONE .AI</span>
+    </div>
+  </div>
+  <p class="footer-copy">© 2026 AbsoluteOne.ai · The Meta AI</p>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 90);
+    }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(r => observer.observe(r));
+
+// Waitlist
+function handleWaitlist() {
+  const input = document.getElementById('emailInput');
+  const count = document.getElementById('waitlistCount');
+  if (input.value && input.value.includes('@') && input.value.includes('.')) {
+    input.value = '';
+    input.placeholder = '✓ You\'re on the list! We\'ll be in touch.';
+    input.style.borderColor = 'rgba(232,168,32,0.5)';
+    input.style.color = 'var(--gold-core)';
+    count.innerHTML = '<strong>348</strong> people already on the waitlist';
+  } else {
+    input.style.borderColor = 'rgba(255,80,80,0.5)';
+    input.placeholder = 'Please enter a valid email address';
+    setTimeout(() => {
+      input.style.borderColor = '';
+      input.placeholder = 'Enter your email address';
+    }, 2500);
+  }
+}
+document.getElementById('emailInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') handleWaitlist();
+});
+</script>
+</body>
+</html>
